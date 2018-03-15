@@ -12,6 +12,6 @@ If it were a different branch of the Schizz repo, replace master with that branc
 
 ---
 
-If working from an outside repository, for example from Schizz, again, follow the command-line instructions at the bottom of the pull request page to checkout a new local branch on your own outside repository (but containing the commits from this pull-request), make any needed commits while in checked-out branch, then when going to push, since most pull requests are from branches rather than master...
+If working from an outside repository, for example from Schizz, again, follow the command-line instructions at the bottom of the pull request page to checkout a new local branch on your own outside repository (but containing the commits from this pull-request), make any needed commits while in that checked-out branch, then when going to push, since most pull requests are from branches rather than master...
 
 "git push https://github.com/Loobinex/keeperfx-unofficial.git PR/15"
