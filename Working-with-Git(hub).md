@@ -1,4 +1,4 @@
-#Working with pull requests from or to other repositories
+# Working with pull requests from or to other repositories
 
 For my own personal reference, and in case others want to be able to make commits to these pull requests from other repositories, this is how that is done via command line. This avoids the problem both Loobinex and I encountered when pushing changes would create new branches on this repository rather than committing to the existing pull-request. https://stackoverflow.com/a/9529518/9243004
 
