@@ -20,3 +20,7 @@ If working from an outside repository, for example from Schizz, again, follow th
 
 # Merging hotfixes with feature branches
 https://stackoverflow.com/a/16957483/9243004
+
+# Cherry picking from another repository after having already added it as a repository in local git
+
+https://coderwall.com/p/sgpksw/git-cherry-pick-from-another-repository
