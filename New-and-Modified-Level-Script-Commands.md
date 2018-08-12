@@ -356,6 +356,7 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ### ADD_TO_CAMPAIGN_VARIABLE
   Adds a numeric value to a campaign-wide persistent variable. Example:
 ```
+    REM increase campaign variable 0 by 22
     ADD_TO_CAMPAIGN_VARIABLE(0,22)
 ```
 
