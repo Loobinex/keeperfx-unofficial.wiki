@@ -158,6 +158,8 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
 | BREAK_IN | Amount of break-ins |
+| **Unofficial Variables** |
+| CAMPAIGN_VARIABLE | description pending |
 
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
