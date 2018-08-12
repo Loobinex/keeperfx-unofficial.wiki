@@ -331,14 +331,52 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
   Note that a player must have prison when IMPRISON command
-  is triggered; otherwise it won't make any change.
+  is triggered; otherwise, it won't make any change.
 
 ## KeeperFX Unoffical Additions
 
 ### ADD_TO_FLAG
-
-### ADD_TO_CAMPAIGN_VARIABLE
+  Adds a numeric value to a script flag. Example:
+```
+    REM Subtract from a previously set flag.
+    ADD_TO_FLAG(PLAYER0,FLAG0,-55)
+```
 
 ### SET_CAMPAIGN_VARIABLE
+  Assign a numeric value to a campaign-wide persistent variable.
+```
+    SET_CAMPAIGN_VARIABLE([a],[value])
+```
+  where:
+  
+  [a] - campaign variable slot selection. Must be a value in the range [0..31].
+
+  [value] - numeric value to store.
+
+### ADD_TO_CAMPAIGN_VARIABLE
+  Adds a numeric value to a campaign-wide persistent variable. Example:
+```
+    ADD_TO_CAMPAIGN_VARIABLE(0,22)
+```
 
 ### SET_CAMPAIGN_VARIABLE_TO_VARIABLE
+  Copy a value of a game variable to a campaign-wide persistent variable. Example:
+```
+    REM Save current money
+    SET_CAMPAIGN_VARIABLE_TO_VARIABLE(31,PLAYER0,MONEY)
+```
+
+### GET_CAMPAIGN_VARIABLE
+  Evaluate the value of the campaign-wide persistent variable.
+```
+    GET_CAMPAIGN_VARIABLE([a])
+```
+  where:
+
+  [a] - campaign variable slot in range [0..31]
+
+  Example:
+```
+    ADD_TO_CAMPAIGN_VARIABLE(1,GET_CAMPAIGN_VARIABLE(2))
+```
+  Adds campaign variable 2 to campaign variable 1.
