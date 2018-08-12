@@ -377,6 +377,8 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 
   Example:
 ```
+    REM Increment campaign variable 0 by 1.
+    ADD_TO_CAMPAIGN_VARIABLE(0,1)
+    REM Add campaign variable 2 to campaign variable 1
     ADD_TO_CAMPAIGN_VARIABLE(1,GET_CAMPAIGN_VARIABLE(2))
 ```
-  Adds campaign variable 2 to campaign variable 1.
