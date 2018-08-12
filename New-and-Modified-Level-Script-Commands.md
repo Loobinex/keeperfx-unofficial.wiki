@@ -1,6 +1,6 @@
 ## Introduction
 
-KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
+KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/Loobinex/keeperfx-unofficial/wiki/New-and-Modified-Level-Script-Commands#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
 
 This page can be treated as an addendum to the [Dungeon Keeper Script Commands Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm).
 
