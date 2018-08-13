@@ -399,7 +399,7 @@ IF_CONTROL(PLAYER_GOOD,KNIGHT >= 1)
 ENDIF
 ```
 ```
-REM Spawn an additional knight if the player did not defeat the knight on the last level.
+REM Spawn a knight if the player did not defeat the knight on the last level.
 IF(PLAYER_GOOD,CAMPAIGN_FLAG1 >= 1)
 	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,KNIGHT,-1,1,10,0)
 ENDIF
