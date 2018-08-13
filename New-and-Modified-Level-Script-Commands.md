@@ -336,10 +336,27 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ## KeeperFX Unoffical Additions
 
 ### ADD_TO_FLAG
-  Adds a numeric value to a script flag. Example:
+  Adds a numeric value to the current flag value
 ```
-    REM Subtract from a previously set flag.
-    ADD_TO_FLAG(PLAYER0,FLAG0,-55)
+ADD_TO_FLAG(​[player],​[flag],​[a])
+```
+Can be used to count the amount of loops, or give different weights to certain events. Example:
+```
+  REM Spawn troll 3 times.
+IF(PLAYER0,FLAG2 <= 3)
+    IF(PLAYER_GOOD,TIMER1 >= 100)
+        NEXT_COMMAND_REUSABLE
+        ADD_CREATURE_TO_LEVEL(PLAYER0,TROLL,PLAYER0,1,1,0)
+        NEXT_COMMAND_REUSABLE
+        INCREASE_FLAG(PLAYER0,FLAG2,1)
+        NEXT_COMMAND_REUSABLE
+        SET_TIMER(PLAYER_GOOD,TIMER1)
+    ENDIF
+ENDIF
+REM If player has a lair the troll spawns two more times.
+IF(PLAYER0,LAIR >= 1)
+    INCREASE_FLAG(PLAYER0,FLAG2,-2)
+ENDIF
 ```
 
 ### SET_CAMPAIGN_VARIABLE
