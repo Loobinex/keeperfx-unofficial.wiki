@@ -129,7 +129,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  [name] -  The name of a variable, timer, flag, creature, room, trap or door.
+  [name] -  The name of a variable, timer, flag, creature, room, trap or door. In Unofficial it's also possible to compare the campaign_flag.
   * Checking variable returns its value at the moment. Variables are:
 
 | *name* | *description* |
@@ -158,13 +158,11 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
 | BREAK_IN | Amount of break-ins |
-| **Unofficial Variables** |
-| CAMPAIGN_VARIABLE | description pending |
 
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
   * Checking trap or door availability returns amount of deployed traps and doors owned by that player.
-  * Checking TIMERx or FLAGx returns its current value.
+  * Checking TIMERx, FLAGx or CAMPAIGN_FLAGx returns its current value.
 
   [player] - The player’s name, e.g. PLAYER1. if ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
 
@@ -359,18 +357,29 @@ IF(PLAYER0,LAIR >= 1)
 ENDIF
 ```
 
-### SET_CAMPAIGN_VARIABLE
+### SET_CAMPAIGN_FLAG
   Assign a numeric value to a campaign-wide persistent variable.
 ```
-    SET_CAMPAIGN_VARIABLE([a],[value])
+    SET_CAMPAIGN_FLAG(​[player],​[flag],​[a])
 ```
-  where:
-  
-  [a] - campaign variable slot selection. Must be a value in the range [0..31].
 
-  [value] - numeric value to store.
+Where: 
+[player] - The player’s name, e.g. PLAYER1.
 
-### ADD_TO_CAMPAIGN_VARIABLE
+[flag] - The flag’s name. There are eight flag names which can be used for multiple players:
+
+
+| *Flag name* |
+|:------- |
+| CAMPAIGN_FLAG0 |
+| CAMPAIGN_FLAG0 |
+
+FLAG0
+
+
+[a] - The number assigned to the flag. This can be between 0 and 255.
+
+### ADD_TO_CAMPAIGN_FLAG
   Adds a numeric value to a campaign-wide persistent variable. Example:
 ```
     REM increase campaign variable 0 by 22
