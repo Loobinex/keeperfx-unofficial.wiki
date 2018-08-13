@@ -334,10 +334,19 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ## KeeperFX Unoffical Additions
 
 ### ADD_TO_FLAG
-  Adds a numeric value to the current flag value
+  Adds a numeric value to the current flag value.
 ```
 ADD_TO_FLAG(​[player],​[flag],​[a])
 ```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1
+
+  [a] - The amount added. This may be a positive or negative value, e.g. -1
+
+
 Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
 ```
   REM Spawn troll 3 times.
@@ -358,9 +367,9 @@ ENDIF
 ```
 
 ### SET_CAMPAIGN_FLAG
-  Assign a numeric value to a campaign-wide persistent variable.
+Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
 ```
-    SET_CAMPAIGN_FLAG(​[player],​[flag],​[a])
+SET_CAMPAIGN_FLAG(​[player],​[flag],​[a])
 ```
 
 Where: 
@@ -368,7 +377,6 @@ Where:
 [player] - The player’s name, e.g. PLAYER1.
 
 [flag] - The flag’s name. There are eight flag names which can be used for multiple players:
-
 
 | *Flag name* |
 |:------- |
@@ -383,33 +391,21 @@ Where:
 
 [a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
 
+Use it to store information from one level and give this consequences in another level of the campaign. Example:
+```
+REM See if the player has defeated the lord of the land of level 1
+IF_CONTROL(PLAYER_GOOD,KNIGHT >= 1)
+	SET_CAMPAIGN_FLAG(PLAYER_GOOD,CAMPAIGN_FLAG1,1)
+ENDIF
+```
+```
+REM Spawn an additional knight if the player did not defeat the knight on the last level.
+IF(PLAYER_GOOD,CAMPAIGN_FLAG1 >= 1)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,KNIGHT,-1,1,10,0)
+ENDIF
+```
 ### ADD_TO_CAMPAIGN_FLAG
-  Adds a numeric value to a campaign-wide persistent variable. Example:
+Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
 ```
-    REM increase campaign variable 0 by 22
-    ADD_TO_CAMPAIGN_VARIABLE(0,22)
-```
-
-### SET_CAMPAIGN_VARIABLE_TO_VARIABLE
-  Copy a value of a game variable to a campaign-wide persistent variable. Example:
-```
-    REM Save current money
-    SET_CAMPAIGN_VARIABLE_TO_VARIABLE(31,PLAYER0,MONEY)
-```
-
-### GET_CAMPAIGN_VARIABLE
-  Evaluate the value of the campaign-wide persistent variable.
-```
-    GET_CAMPAIGN_VARIABLE([a])
-```
-  where:
-
-  [a] - campaign variable slot in range [0..31]
-
-  Example:
-```
-    REM Increment campaign variable 0 by 1.
-    ADD_TO_CAMPAIGN_VARIABLE(0,1)
-    REM Add campaign variable 2 to campaign variable 1
-    ADD_TO_CAMPAIGN_VARIABLE(1,GET_CAMPAIGN_VARIABLE(2))
+ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
 ```
