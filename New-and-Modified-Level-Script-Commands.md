@@ -338,7 +338,7 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
 ADD_TO_FLAG(​[player],​[flag],​[a])
 ```
-Can be used to count the amount of loops, or give different weights to certain events. Example:
+Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
 ```
   REM Spawn troll 3 times.
 IF(PLAYER0,FLAG2 <= 3)
@@ -364,6 +364,7 @@ ENDIF
 ```
 
 Where: 
+
 [player] - The player’s name, e.g. PLAYER1.
 
 [flag] - The flag’s name. There are eight flag names which can be used for multiple players:
@@ -372,12 +373,15 @@ Where:
 | *Flag name* |
 |:------- |
 | CAMPAIGN_FLAG0 |
-| CAMPAIGN_FLAG0 |
+| CAMPAIGN_FLAG1 |
+| CAMPAIGN_FLAG2 |
+| CAMPAIGN_FLAG3 |
+| CAMPAIGN_FLAG4 |
+| CAMPAIGN_FLAG5 |
+| CAMPAIGN_FLAG6 |
+| CAMPAIGN_FLAG7 |
 
-FLAG0
-
-
-[a] - The number assigned to the flag. This can be between 0 and 255.
+[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
 
 ### ADD_TO_CAMPAIGN_FLAG
   Adds a numeric value to a campaign-wide persistent variable. Example:
