@@ -333,6 +333,12 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 
 ## KeeperFX Unoffical Additions
 
+### ADD_TO_CAMPAIGN_FLAG
+Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
+```
+ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
+```
+
 ### ADD_TO_FLAG
   Adds a numeric value to the current flag value.
 ```
@@ -349,7 +355,7 @@ ADD_TO_FLAG(​[player],​[flag],​[a])
 
 Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
 ```
-  REM Spawn troll 3 times.
+REM Spawn troll 3 times.
 IF(PLAYER0,FLAG2 <= 3)
     IF(PLAYER_GOOD,TIMER1 >= 100)
         NEXT_COMMAND_REUSABLE
@@ -364,6 +370,53 @@ REM If player has a lair the troll spawns two more times.
 IF(PLAYER0,LAIR >= 1)
     INCREASE_FLAG(PLAYER0,FLAG2,-2)
 ENDIF
+```
+
+### EXPORT_VARIABLE
+Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
+```
+EXPORT_VARIABLE(​[player],​[variable],​[flag])
+```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1. Linked to both the variable and campaign flag.
+
+  [variable] - The variable that is to be exported, e.g. BATTLES_WON
+
+  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+
+Example:
+```
+REM Save annoyed creatures of player1 to player1,campaign_flag1 for next level.
+NEXT_COMMAND_REUSABLE
+EXPORT_VARIABLE(PLAYER1,CREATURES_ANNOYED,CAMPAIGN_FLAG1)
+
+REM Bring over how much gold player 2 has for next level
+IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
+	EXPORT_VARIABLE(PLAYER2,MONEY,CAMPAIGN_FLAG7)
+	WIN_GAME
+ENDIF
+```
+
+### IMPORT
+Like DRAWFROM it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
+
+```
+IMPORT(​[player],​​[flag])
+```
+where:
+
+  [player] - The player’s name, e.g. PLAYER0.
+
+  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+
+Example:
+```
+REM Give player 2 the gold he ended with on the previous level
+ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
+
+REM On this level player0 can get as much creatures as he manged to annoy from player1 last level.
+MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ```
 
 ### SET_CAMPAIGN_FLAG
@@ -404,8 +457,7 @@ IF(PLAYER_GOOD,CAMPAIGN_FLAG1 >= 1)
 	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,KNIGHT,-1,1,10,0)
 ENDIF
 ```
-### ADD_TO_CAMPAIGN_FLAG
-Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
-```
-ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
-```
+
+### RUN_AFTER_VICTORY
+Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
+Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
