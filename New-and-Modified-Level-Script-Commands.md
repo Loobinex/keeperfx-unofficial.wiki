@@ -415,7 +415,7 @@ Example:
 REM Give player 2 the gold he ended with on the previous level
 ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
 
-REM On this level player0 can get as much creatures as he manged to annoy from player1 last level.
+REM Player0 gets no more creatures as he managed to annoy from player1 last level.
 MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ```
 
