@@ -27,6 +27,10 @@ Completely new commands added by KeeperFX.
   with '-packetload'. When in the replay, you may always
   take over control by pressing Alt+T, or exit with Alt+X.
 
+##### Zoom camera
+
+In addition to the default zoom controls ([zoom]+arrow up/down) it's possible to use [zoom]+w/a. The default [zoom] key is 'Ctrl'. It's also possible to scroll the mouse wheel.
+
 ##### Release speed mode
   This mode is also available in original DK, but here it's
   a bit enhanced. Normally, the engine limits amount of
@@ -45,3 +49,6 @@ Completely new commands added by KeeperFX.
 
 ##### Open battle menu
   Pressing the [fight] key, default F, zooms you to the ongoing battle. Pressing Shift+[fight] will open/close the battle menu instead.
+
+##### Change menu page in possession
+  During possession view the stat pages of the creature by scrolling the mouse wheel down or up. It's also possible to press the [Query] key (default: Q) or the [Toggle message]  key (default: E)
