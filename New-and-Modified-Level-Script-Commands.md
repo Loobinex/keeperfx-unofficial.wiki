@@ -40,7 +40,6 @@ ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
 BONUS_LEVEL_TIME(12000)
 ```
-
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
   come through that player's Portal. Parameters of this
@@ -164,7 +163,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
   * Checking trap or door availability returns amount of deployed traps and doors owned by that player.
   * Checking TIMERx, FLAGx or CAMPAIGN_FLAGx returns its current value.
 
-  [player] - The player’s name, e.g. PLAYER1. if ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
+  [player] - The player’s name, e.g. PLAYER1. If ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
 
 ### IF_AVAILABLE
   Checks availability of an item for the player. New option values have been added to this command:
@@ -189,10 +188,10 @@ Displays one of the text messages from language-specific strings banks in an Obj
   [name] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
 
 ### KILL_CREATURE
-  Kills given amount of creatures based on given criteria.
+  Kills given amount of creatures based on given criterion.
 
 ```
-  KILL_CREATURE(​[player],​[creature],​[criteria],​[count])
+  KILL_CREATURE(​[player],​[creature],​[criterion],​[count])
 ```
   where:
 
@@ -200,9 +199,9 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
   [creature] - Creature model to be searched.
 
-  [criteria] - Creature selection criteria.  
+  [criterion] - Creature selection criterion.  
   
-| *criterium* | *description* |  
+| *criterion* | *description* |  
 |:------- |:---------------- |  
 | MOST_EXPERIENCED | Highest level creature |  
 | MOST_EXP_WANDERING | Highest level idle creature |  
@@ -215,9 +214,13 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | NEAR_OWN_HEART | Creature close to friendly dungeon heart |  
 | NEAR_ENEMY_HEART | Creature close to enemy dungeon heart |  
 | ON_ENEMY_GROUND | Creature on enemy tile |  
+| ON_FRIENDLY_GROUND | Creature on friendly tile |  
+| ANYWHERE | Creature anywhere on the level |  
+
+The last 3 criteria are specific to KeeperFX Unofficial.
 
   [count] - Amount of creatures affected.
-
+  
 ### LEVEL_VERSION
   Lets the game know if the level was designed specially for
   KeeperFX. To use new script commands, you must start the
@@ -372,6 +375,21 @@ IF(PLAYER0,LAIR >= 1)
 ENDIF
 ```
 
+### CHANGE_CREATURE_OWNER
+  Changes the owner of given creature based on given criterion.
+```
+  CHANGE_CREATURE_OWNER(​[player_from],​[creature],​[criterion],​[player_to])
+```
+  where:
+
+  [player_from] - The player who owns creatures to be affected.
+
+  [creature] - Creature model to be searched.
+
+  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+  [player_to] - The player who will receive the creature.
+
 ### EXPORT_VARIABLE
 Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
 ```
@@ -418,6 +436,21 @@ ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
 REM Player0 gets no more creatures as he managed to annoy from player1 last level.
 MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ```
+
+### LEVEL_UP_CREATURE
+  Levels up given creature based on given criterion.
+```
+  LEVEL_UP_CREATURE(​[player],​[creature],​[criterion],​[levels])
+```
+  where:
+
+  [player] - The player who owns creatures to be affected.
+
+  [creature] - Creature model to be searched.
+
+  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+  [levels] - Number of times the unit levels up.
 
 ### SET_CAMPAIGN_FLAG
 Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
