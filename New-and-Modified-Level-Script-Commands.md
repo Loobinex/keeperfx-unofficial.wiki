@@ -390,6 +390,15 @@ ENDIF
 
   [player_to] - The player who will receive the creature.
 
+Example:
+```
+REM If the player has too many heroes in his army, the barbarians will escape when possible.
+IF_CONTROLS(PLAYER0,GOOD_CREATURES >= 20)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_CREATURE_OWNER(PLAYER0,BARBARIAN,ON_ENEMY_GROUND,PLAYER_GOOD)
+ENDIF
+```
+
 ### EXPORT_VARIABLE
 Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
 ```
@@ -451,6 +460,17 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
   [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
 
   [levels] - Number of times the unit levels up.
+
+Example:
+```
+REM The Lord that remain inside hero dungeon will level up every 3 minutes
+IF(PLAYER_GOOD,TIMER1 >= 3600)
+	NEXT_COMMAND_REUSABLE
+	LEVEL_UP_CREATURE(PLAYER_GOOD,KNIGHT,ON_FRIENDLY_GROUND,1)
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER_GOOD,TIMER1)
+ENDIF
+```
 
 ### SET_CAMPAIGN_FLAG
 Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
