@@ -45,7 +45,7 @@ Use the mouse wheel to scroll up and down lists. Scrolling the creature list is 
 
 ##### Scroll message
 
-Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages.
+Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
 
 ##### Release speed mode
   This mode is also available in original DK, but here it's
