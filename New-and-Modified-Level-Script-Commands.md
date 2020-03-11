@@ -510,6 +510,26 @@ IF(PLAYER_GOOD,CAMPAIGN_FLAG1 >= 1)
 	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,KNIGHT,-1,1,10,0)
 ENDIF
 ```
+### SET_COMPUTER_EVENT
+```
+SET_COMPUTER_EVENT(​[player],​["event name"],​[value3],​[param1],​[param2]​,[param3],​[param4])
+```
+Where:  
+[player] - The computer player’s name, e.g. PLAYER1.  
+
+["event name"] - Text name of the event which is being altered. See fxdata\keepcompp.cfg  
+
+[value3] - Updates the third number listed at Values. (test_interval)  
+
+[param#] - Updates the four numbers listed at Params. The first 3 have different meanings for different event types, the 4th one is the gameturn the event has last been used.  
+  
+Use it to tweak computer player behavior on a per map basis. Example:
+```
+REM Blue should not add new rooms when at max capacity beyond 36 tiles
+SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
+```
+
+Note that without level_version(1) only Param1 and Param2 can be set.
 
 ### RUN_AFTER_VICTORY
 Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
