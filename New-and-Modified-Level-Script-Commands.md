@@ -553,6 +553,36 @@ REM On this level, magic doors are cheaper and faster to build
 SET_DOOR_CONFIGURATION(MAGIC,2,25000,1000,800)
 ```
 
+### SET_TRAP_CONFIGURATION
+Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+```
+SET_TRAP_CONFIGURATION([trapname],[val1],[val2],[val3],[val4],[val5],[val6],[val7])
+```
+Where:  
+[trapname] - The name of the trap as defined in trapdoor.cfg  
+  
+[val1] - Shots: The number of times the trap can trigger before running out.
+  
+[val2] - TimeBetweenShots: Recharge time.
+  
+[val3] - Model: What the trap will look like.
+  
+[val4] - TriggerType: How to set off the trap.
+  
+[val5] - ActivationType: What the activated trap will do when activated.
+  
+[val6] = EffectType: The effect of the above activation.
+  
+[val7] = Hidden: Set to '1' will make the trap invisible until triggered.
+  
+Use it to tweak traps on a per map basis. Example:
+```
+REM On this level, alarm traps are replaced by exploding barrels
+SET_TRAP_CONFIGURATION(ALARM,1,0,931,2,5,2,0)
+REM And gas traps will hurt you from a distance.
+SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
+```
+
 ### RUN_AFTER_VICTORY
 Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
 Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
