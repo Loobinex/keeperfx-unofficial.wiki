@@ -531,6 +531,28 @@ SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
 
 Note that without level_version(1) only Param1 and Param2 can be set.
 
+### SET_DOOR_CONFIGURATION
+Allows you to make changes to door values set in trapdoor.cfg
+```
+SET_DOOR_CONFIGURATION([doorname],[val1],[val2],[val3],[val4])
+```
+Where:  
+[doorname] - The name of the door as defined in trapdoor.cfg  
+
+[val1] - ManufactureLevel
+
+[val2] - ManufacturePoints
+
+[val3] - SellingValue
+
+[val4] - Health  
+  
+Use it to tweak doors on a per map basis. Example:
+```
+REM On this level, magic doors are cheaper and faster to build
+SET_DOOR_CONFIGURATION(MAGIC,2,25000,1000,800)
+```
+
 ### RUN_AFTER_VICTORY
 Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
 Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
