@@ -571,9 +571,9 @@ Where:
   
 [val5] - ActivationType: What the activated trap will do when activated.
   
-[val6] = EffectType: The effect of the above activation.
+[val6] - EffectType: The effect of the above activation.
   
-[val7] = Hidden: Set to '1' will make the trap invisible until triggered.
+[val7] - Hidden: Set to '1' will make the trap invisible until triggered.
   
 Use it to tweak traps on a per map basis. Example:
 ```
