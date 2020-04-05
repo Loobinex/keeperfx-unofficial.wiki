@@ -553,6 +553,46 @@ REM On this level, magic doors are cheaper and faster to build
 SET_DOOR_CONFIGURATION(MAGIC,2,25000,1000,800)
 ```
 
+### SET_GAME_RULE
+Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
+```
+SET_GAME_RULE([rulename],[val1])
+```
+Where:  
+[rulename] - The name of the variable you want to change.
+
+[val1] - The value you want to give it.
+
+  * Not all rules are configurable. Only these are:
+
+| *rulename* | *description* |
+|:------- |:---------------- |
+| BodiesForVampire | Number of bodies the graveyard needs to create a vampire |
+| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton |
+| GhostConvertChance | The chance that a creature dying from torture creates a ghost |
+| TortureDeathChance | The chance a victim broken from torture dies |
+| TortureConvertChance | The chance that a victim that survives being broken, is converted |
+| FoodGenerationSpeed | The speed at which the hatchery produces chickens |
+| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on |
+| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
+| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
+| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
+| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
+| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
+
+  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
+
+| *number* | *bug* |
+|:------- |:---------------- |
+| 1 | ResurrectForever |
+| 2 | Overflow8bitVal |
+| 4 | ClaimRoomAllThings |
+| 8 | ResurrectRemoved |
+| 16 | NoHandPurgeOnDefeat |
+| 32 | MustObeyKeepsNotDoJobs |
+| 64 | BreakNeutralWalls |
+| 128 | AlwaysTunnelToRed |
+
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
