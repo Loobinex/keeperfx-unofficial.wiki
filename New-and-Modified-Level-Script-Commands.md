@@ -579,6 +579,7 @@ Where:
 | FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
 | DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
 | PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
+| ImpWorkExperience| Sets experience gain for doing worker tasks |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
