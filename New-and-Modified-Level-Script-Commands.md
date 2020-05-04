@@ -334,7 +334,7 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
   Note that a player must have prison when IMPRISON command
   is triggered; otherwise, it won't make any change.
 
-## KeeperFX Unoffical Additions
+## KeeperFX Unofficial Additions
 
 ### ADD_TO_CAMPAIGN_FLAG
 Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
@@ -374,6 +374,26 @@ IF(PLAYER0,LAIR >= 1)
     ADD_TO_FLAG(PLAYER0,FLAG2,-2)
 ENDIF
 ```
+
+### ADD_TO_PARTY
+  This command adds a unit to a party, like it did in the original game. It comes with more objectives. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
+```
+ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
+```
+These are the possible objectives:
+
+| *objective* | *description* |
+|:------- |:---------------- |
+| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
+| ATTACK_ENEMIES | Attack any enemies. |
+| ATTACK_ROOMS | Attack the nearest rooms. |
+| DEFEND_HEART | Go to own heart and defend it until destroyed. |
+| DEFEND_LOCATION | Never do any objective. |
+| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
+| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
+| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. |
+| STEAL_SPELLS | Go to Library and steal one spell book. |
+
 
 ### CHANGE_CREATURE_OWNER
   Changes the owner of given creature based on given criterion.
