@@ -419,6 +419,68 @@ IF_CONTROLS(PLAYER0,GOOD_CREATURES >= 20)
 ENDIF
 ```
 
+### CHANGE_SLAB_OWNER
+  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
+  Will change PATH to PRETTY_PATH.
+```
+  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
+
+Example:
+```
+REM If the player has stolen his allies room, just give it back.
+IF_SLAB_OWNER(30,65,PLAYER0)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_SLAB_OWNER(30,65,PLAYER1)
+ENDIF
+```
+
+### CHANGE_SLAB_TYPE
+  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
+```
+  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg. First 41 listed slabs only.
+
+Example:
+```
+REM Break open the unbreakable wall when the player reaches the first objective.
+IF_ACTION_POINT(1,PLAYER0)
+	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
+ENDIF
+```
+
+### IF_SLAB_OWNER
+  Checks if a specific slab on the map belongs to specified player. 
+```
+  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [player] - The player’s name, e.g. PLAYER1, to check against.
+
+### IF_SLAB_TYPE
+  Checks if a specific slab is of a specific type. 
+```
+  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [slab] - The name of the slab to check for. Take if from fxdata\terrain.cfg.
+
 ### EXPORT_VARIABLE
 Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
 ```
@@ -490,6 +552,15 @@ IF(PLAYER_GOOD,TIMER1 >= 3600)
 	NEXT_COMMAND_REUSABLE
 	SET_TIMER(PLAYER_GOOD,TIMER1)
 ENDIF
+```
+
+### PLAYER_NEUTRAL
+  PLAYER_NEUTRAL is now possible as a [player command](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_players) on many commands that need a [player].
+
+Example:
+```
+REM Add a neutral reaper on the map for the first player to find.
+ADD_CREATURE_TO_LEVEL(PLAYER_NEUTRAL,HORNY,5,1,3,300)
 ```
 
 ### SET_CAMPAIGN_FLAG
@@ -599,7 +670,10 @@ Where:
 | FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
 | DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
 | PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
-| ImpWorkExperience| Sets experience gain for doing worker tasks |
+| ImpWorkExperience | Sets experience gain for doing worker tasks |
+| GemEffectiveness | Sets the percentage speed of mining gems instead of gold |
+| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it | 
+| PayDayGap | Gae
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
