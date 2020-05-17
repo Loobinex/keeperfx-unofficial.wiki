@@ -673,7 +673,9 @@ Where:
 | ImpWorkExperience | Sets experience gain for doing worker tasks |
 | GemEffectiveness | Sets the percentage speed of mining gems instead of gold |
 | RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it | 
-| PayDayGap | Gae
+| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds |
+| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days |
+| PayDayProgress | Sets how far along you are to payday |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
