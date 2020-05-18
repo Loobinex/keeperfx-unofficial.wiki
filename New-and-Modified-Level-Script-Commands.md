@@ -622,6 +622,18 @@ SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
 
 Note that without level_version(1) only Param1 and Param2 can be set.
 
+
+### SET_CREATURE_PROPERTY
+```
+SET_CREATURE_PROPERTY([creature][property][enable])
+```
+Where:  
+[creature] - The creature name, e.g. BILE_DEMON.
+
+[property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
+
+[enable] - Set this to 1 to enable the property, or 0 to disable to property
+
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg
 ```
