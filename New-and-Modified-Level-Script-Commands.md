@@ -701,6 +701,8 @@ Where:
 | 32 | MustObeyKeepsNotDoJobs |
 | 64 | BreakNeutralWalls |
 | 128 | AlwaysTunnelToRed |
+| 256 | FullyHappyWithGold |
+| 512 | FaintedImmuneToBoulder |
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
