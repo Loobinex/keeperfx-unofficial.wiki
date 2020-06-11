@@ -466,7 +466,7 @@ ENDIF
 
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
-  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg. First 41 listed slabs only.
+  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
 
 Example:
 ```
