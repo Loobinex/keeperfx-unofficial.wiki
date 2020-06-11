@@ -135,15 +135,25 @@ Displays one of the text messages from language-specific strings banks in an Obj
 |:------- |:---------------- |
 | MONEY | The amount of money the player has |
 | GAME_TURN | The current game turn (player independent) |
+| HEART_HEALTH| The amount of health the dungeon heart of the player has |
 | TOTAL_DIGGERS | The number of special diggers (Imps) that player has got |
 | TOTAL_CREATURES | The number of creatures that player has got |
 | EVIL_CREATURES | The number of evil creatures that player has got |
 | GOOD_CREATURES | The number of heroes that player has got |
 | TOTAL_RESEARCH | The amount of research points that player has got (see manipulating research section for more information) |
 | TOTAL_DOORS | The amount of doors that player has got |
+| TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
+| TOTAL_DOORS_USED| The amount of doors the player placed on the map |
+| TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
+| TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
+| TOTAL_MANUFACTURED| The amount of traps ad doors the player created in the workshop |
 | TOTAL_AREA | The amount of tiles that player owns |
 | TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
+| TOTAL_SALARY | The amount of salary the player needed to pay up to this point |
 | CREATURES_ANNOYED | The number of creatures annoyed in that player's dungeon |
+| TIMES_ANNOYED_CREATURE| The number of times player did something a creature disliked |
+| TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
+| TIMES_LEVELUP_CREATURE| The number of times a creature gained a level in the training room |
 | BATTLES_WON | The number of battles won by that player |
 | BATTLES_LOST | The number of battles lost by that player |
 | ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
@@ -152,11 +162,18 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | DUNGEON_DESTROYED | Whether that players Dungeon Heart has been destroyed (0 if still active, 1 if destroyed) |
 | CREATURES_SCAVENGED_LOST | Number of creatures lost by that player due to scavenging |
 | CREATURES_SCAVENGED_GAINED | Number of creatures gained by that player through scavenging |
+| CREATURES_SACRIFICED| Number of creatures sacrificed in the temple |
+| CREATURES_FROM_SACRIFICE| Number of creatures gained by the player through the temple |
+| CREATURES_CONVERTED| Number of creatures gained by the player through converting in the torture room |
 | ALL_DUNGEONS_DESTROYED | Whether all the players Dungeon Hearts has been destroyed (0 if still active, 1 if destroyed) (player independent) |
+| KEEPERS_DESTROYED| The amount of dungeon hearts destroyed by this player |
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
 | BREAK_IN | Amount of break-ins |
+| GHOSTS_RAISED| Number of Ghosts created in torture room |
+| SKELETONS_RAISED| Number of Skeletons created in prison |
+| VAMPIRES_RAISED| Number of Skeletons created in graveyard |
 
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
