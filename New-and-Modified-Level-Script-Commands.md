@@ -149,7 +149,8 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | TOTAL_MANUFACTURED| The amount of traps ad doors the player created in the workshop |
 | TOTAL_AREA | The amount of tiles that player owns |
 | TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
-| TOTAL_SALARY | The amount of salary the player needed to pay up to this point |
+| TOTAL_SALARY | The amount of salary the player has payed up to this point |
+| CURRENT_SALARY | The current estimated amount of the players next payday |
 | CREATURES_ANNOYED | The number of creatures annoyed in that player's dungeon |
 | TIMES_ANNOYED_CREATURE| The number of times player did something a creature disliked |
 | TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
