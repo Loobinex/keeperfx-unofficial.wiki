@@ -314,13 +314,19 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 ```
 
 ### REVEAL_MAP_RECT
-  Reveals rectangular map area for given player. Requires
-  coordinates of area center point, and rectangle dimensions.
-  Numbers are scaled in subtiles (range is 1..254).
-  Example:
+  Reveals rectangular map area for given player. 
 ```
-    REVEAL_MAP_RECT(PLAYER0,132,96,13,11)
+  REVEAL_MAP_RECT(​[player],[x],​[y],[width],[height])
 ```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+  [width] - The width of the area in subtiles
+
+  [height] - The height of the area in subtiles
 
 ### SET_CREATURE_FEAR_STRONGER
   Allows to define how many times stronger the enemy has to be
