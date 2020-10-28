@@ -71,3 +71,6 @@ Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and
 
 ##### Change menu page in possession
   During possession view the stat pages of the creature by scrolling the mouse wheel down or up. It's also possible to press the [Query] key (default: Q) or the [Toggle message]  key (default: E)
+
+##### Pick up gold pile
+  Hold Ctrl when picking up gold from the treasure room, to pick up the entire pile in one go.
